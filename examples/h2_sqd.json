@@ -1,0 +1,11 @@
+{
+  "method": {
+    "kind": "sqd",
+    "sample_source": "uniform",
+    "num_samples": 100,
+    "samples_per_batch": 4,
+    "num_batches": 1,
+    "max_iterations": 5,
+    "seed": 7
+  }
+}

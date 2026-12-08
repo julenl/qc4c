@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use QC4C in research, please cite this software."
+type: software
+title: "QC4C: Quantum Computing for Chemistry"
+authors:
+  - family-names: Larrucea
+    given-names: Julen
+    affiliation: Fraunhofer IFAM
+version: 0.2.2

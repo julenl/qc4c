@@ -1,0 +1,11 @@
+{
+  "molecule": {
+    "geometry": "H 0 0 0; H 0 0 0.735",
+    "basis": "sto-3g",
+    "charge": 0,
+    "multiplicity": 1
+  },
+  "mapper": {"name": "Parity", "particles": "auto", "tapering": null},
+  "backend": {"name": "statevector", "seed": 42},
+  "method": {"optimizer": "auto", "maxiter": 100, "tolerance": 0.000001}
+}

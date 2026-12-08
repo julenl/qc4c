@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qc4c"
+version = "0.2.2"
+description = "Quantum Computing for Chemistry: molecular calculation workflows"
+readme = "README.md"
+authors = [{ name = "Julen Larrucea" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = [
+    "qiskit-nature>=0.8,<0.9",
+    "qiskit-algorithms>=0.4,<0.5",
+    "pyscf>=2.8,<3",
+    "qiskit-aer>=0.17,<0.19",
+    "qiskit-ibm-runtime>=0.49,<0.50",
+]
+keywords = ["quantum-computing", "quantum-chemistry", "qiskit", "vqe", "sqd"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/julenl/qc4c"
+Issues = "https://github.com/julenl/qc4c/issues"
+Changelog = "https://github.com/julenl/qc4c/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/julenl/qc4c/tree/main/docs"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "pytest>=8",
+    "ruff>=0.11",
+    "twine>=6",
+]
+mybm = ["PyYAML>=6,<7", "tqdm>=4,<5"]
+qiskit = ["qiskit-nature>=0.8,<0.9", "qiskit-algorithms>=0.4,<0.5"]
+simulation = [
+    "qiskit-nature>=0.8,<0.9",
+    "qiskit-algorithms>=0.4,<0.5",
+    "pyscf>=2.8,<3",
+    "qiskit-aer>=0.17,<0.19",
+]
+hardware = [
+    "qiskit-nature>=0.8,<0.9",
+    "qiskit-algorithms>=0.4,<0.5",
+    "pyscf>=2.8,<3",
+    "qiskit-ibm-runtime>=0.49,<0.50",
+]
+sqd = [
+    "qiskit-nature>=0.8,<0.9",
+    "pyscf>=2.8,<3",
+    "qiskit-addon-sqd>=0.14,<0.15",
+]
+
+[project.scripts]
+qc4c = "qc4c.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"
+markers = [
+    "integration: requires an optional framework or chemistry engine",
+    "hardware: explicitly requested access to remote quantum hardware",
+    "compatibility: compares against an external research code checkout",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

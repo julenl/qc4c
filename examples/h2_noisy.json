@@ -1,0 +1,11 @@
+{
+  "backend": {
+    "name": "aer",
+    "shots": 4096,
+    "noise": "mild",
+    "noise_type": "combined",
+    "seed": 42,
+    "seed_policy": "sequence"
+  },
+  "method": {"optimizer": "COBYLA", "maxiter": 100, "tolerance": 0.001}
+}

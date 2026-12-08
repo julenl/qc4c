@@ -1,0 +1,11 @@
+{
+  "method": {
+    "kind": "adapt_vqe",
+    "optimizer": "SLSQP",
+    "maxiter": 20,
+    "excitation_pool": "UCCD",
+    "gradient_threshold": 1e-5,
+    "eigenvalue_threshold": 1e-5,
+    "max_adapt_iterations": 3
+  }
+}

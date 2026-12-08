@@ -1,0 +1,5 @@
+include CHANGELOG.md CITATION.cff CONTRIBUTING.md LICENSE NOTICE
+recursive-include docs *.md
+prune docs/assets
+recursive-include examples *.md *.json
+exclude AGENTS.md .gitlab-ci.yml .pconfig
